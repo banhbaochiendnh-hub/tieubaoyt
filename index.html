@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TieuBaoYT</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+     <video autoplay muted loop playsinline class="bg-video">
+    <source src="anh/youtube_【ORIGINAL MV】PSYCHO __ HAKOS BAELZ.mp4" type="video/mp4">
+    Trình duyệt của bạn không hỗ trợ video nền.
+  </video>
+  <div class="bass-flash-overlay"></div>
+  <main class="card">
+
+    <div class="top-links">
+      <a class="btn" href="https://playerduo.net/banhbaochien03">DONATE</a>
+    </div>
+ 
+    <div class="avatar-wrap">
+      <img class="avatar" src="anh/671ab598-22ca-4c50-9a60-33c4448022191.png" alt="Avatar">
+    </div>
+  <div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+    <h1 class="name">TieuBaoYT</h1>
+    <p class="subtitle">Designer | Developer Web | Photographer | Content Creator - Youtube - Tiktok</p>
+    <div class="meta">
+      <span><i class="fa fa-map-marker-alt"></i> Việt Nam</span> • 
+      <span class="status online">Online</span>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/kaze.dnh"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.tiktok.com/@baor1203"><i class="fab fa-tiktok"></i></a>
+      <a href="https://discord.gg/6sWcaPUFkZ"><i class="fab fa-discord"></i></a>
+      <a href="https://www.youtube.com/@baor1203"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-spotify"></i></a>
+    </div>
+
+    <footer class="small">Web created by TieuBaoYT</footer>
+    <div class="shop-link">
+    <a href="https://linkbio.co/sopcuatieubao" target="_blank">🛒 Mọi dịch vụ về Roblox tại đây</a>
+  </div>
+  
+  </main>
+
+ <div class="music-player">
+    <div class="track-info">
+      <img src="anh/channels4_profile.jpg" alt="cover" class="track-cover">
+      <div>
+        <div class="track-title">PSYCHO</div>
+        <div class="track-artist">HAKOS BAELZ</div>
+      </div>
+    </div>
+
+    <audio id="audio" src="anh/ORIGINAL MVPSYCHO  HAKOS BAELZ.mp3" loop autoplay></audio>
+
+    <div class="controls">
+      <button id="playPause"><i class="fa fa-play"></i></button>
+      <button id="muteUnmute"><i class="fa fa-volume-mute"></i></button>
+      <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.3">
+    </div>
+
+    <div class="progress-container">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progressBar" min="0" max="100" value="0">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+<button class="contact-toggle-btn" id="contactToggleBtn">
+    <i class="fa fa-envelope"></i>
+</button>
+
+<div class="contact-modal" id="contactModal">
+    <div class="contact-box">
+        <button class="close-btn" id="closeContactBtn">&times;</button>
+
+        <section class="contact-section-content" id="contact-content"> 
+            <h3>Gửi lời nhắn cho mình!</h3>
+            <form class="contact-form" action="https://formspree.io/f/xeoronyv" method="POST">
+    <input type="text" name="name" placeholder="Tên của bạn" required>
+    <input type="email" name="_replyto" placeholder="Email (để mình phản hồi)" required>
+    <textarea name="message" placeholder="Nội dung tin nhắn" rows="4" required></textarea>
+    <button type="submit" class="send-btn">GỬI TIN NHẮN</button>
+    <input type="hidden" name="_subject" value="Tin nhắn từ Trang web của bạn">
+</form>
+        </section>
+    </div> </div> <canvas id="visualizer"></canvas>
+  <script>
+    
+    const audio = document.getElementById("audio");
+    audio.volume = 0.3; 
+    const playPauseBtn = document.getElementById("playPause");
+    const muteUnmuteBtn = document.getElementById("muteUnmute");
+    const volumeControl = document.getElementById("volumeControl");
+    const progressBar = document.getElementById("progressBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+
+    const playIcon = "fa-play";
+    const pauseIcon = "fa-pause";
+    const muteIcon = "fa-volume-mute";
+    const unmuteIcon = "fa-volume-up";
+
+    function formatTime(sec) {
+      const minutes = Math.floor(sec / 60);
+      const seconds = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${minutes}:${seconds}`;
+    }
+
+    // Khai báo biến AudioContext và AnalyserNode ở phạm vi toàn cục
+    let audioContext;
+    let analyser;
+ // Khai báo biến cho lớp phủ chớp sáng
+    const bassFlashOverlay = document.querySelector(".bass-flash-overlay");
+    // Hàm để khởi tạo Web Audio API
+    function setupAudioContext() {
+        if (audioContext) return;
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaElementSource(audio);
+        analyser = audioContext.createAnalyser();
+
+        source.connect(analyser);
+        analyser.connect(audioContext.destination);
+
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.6;
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+        const oldBarHeights = new Array(bufferLength).fill(0);
+
+        function draw() {
+            requestAnimationFrame(draw);
+            analyser.getByteFrequencyData(dataArray);
+
+            // --- Phần xử lý hiệu ứng chớp sáng ---
+            let bassValue = 0;
+            // Lấy giá trị của các tần số thấp (bass)
+            for (let i = 0; i < 4; i++) { // Lấy 4 thanh bar đầu tiên
+                bassValue += dataArray[i];
+            }
+            bassValue /= 4; // Lấy giá trị trung bình
+
+            // Ngưỡng để kích hoạt hiệu ứng chớp sáng
+            const flashThreshold = 180; 
+
+            if (bassValue > flashThreshold) {
+                // Nếu giá trị bass lớn hơn ngưỡng, thêm class 'active'
+                bassFlashOverlay.classList.add("active");
+            } else {
+                // Ngược lại, xóa class 'active' để hiệu ứng dừng lại
+                bassFlashOverlay.classList.remove("active");
+            }
+
+            // --- Phần vẽ visualizer (giữ nguyên) ---
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const barWidth = (canvas.width / bufferLength) * 2;
+            let x = 0;
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#ffffff');
+            gradient.addColorStop(0.5, '#f0f0f0');
+            gradient.addColorStop(1, '#e6e6e6');
+
+            for (let i = 0; i < bufferLength; i++) {
+                let newHeight = dataArray[i] / 3;
+                let currentHeight = oldBarHeights[i];
+                let smoothedHeight = currentHeight * 0.8 + newHeight * 0.22;
+                oldBarHeights[i] = smoothedHeight;
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x, canvas.height - smoothedHeight, barWidth, smoothedHeight);
+                x += barWidth + 2;
+            }
+        }
+        draw();
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      const icon = playPauseBtn.querySelector("i");
+      if (audio.paused) {
+        setupAudioContext(); // <-- Gọi hàm khởi tạo khi bắt đầu phát
+         // Quan trọng: Nếu AudioContext bị suspended, resume nó khi người dùng tương tác
+        if (audioContext && audioContext.state === 'suspended') {
+            audioContext.resume();
+         }
+        audio.play();
+        icon.classList.replace(playIcon, pauseIcon);
+      } else {
+        audio.pause();
+        icon.classList.replace(pauseIcon, playIcon);
+      }
+    });
+
+    // Các listener khác của bạn giữ nguyên ở đây...
+    muteUnmuteBtn.addEventListener("click", () => {
+      const icon = muteUnmuteBtn.querySelector("i");
+      audio.muted = !audio.muted;
+      if (audio.muted) {
+        icon.classList.replace(unmuteIcon, muteIcon);
+      } else {
+        icon.classList.replace(muteIcon, unmuteIcon);
+      }
+    });
+
+    volumeControl.addEventListener("input", () => {
+      audio.volume = volumeControl.value;
+      if (audio.volume === 0) {
+        muteUnmuteBtn.querySelector("i").classList.replace(unmuteIcon, muteIcon);
+      } else {
+        muteUnmuteBtn.querySelector("i").classList.replace(muteIcon, unmuteIcon);
+        audio.muted = false;
+      }
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = formatTime(audio.duration);
+      progressBar.max = Math.floor(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      progressBar.value = Math.floor(audio.currentTime);
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    progressBar.addEventListener("input", () => {
+      audio.currentTime = progressBar.value;
+    });
+
+    const canvas = document.getElementById("visualizer");
+    const ctx = canvas.getContext("2d");
+    canvas.width = 250;
+    canvas.height = 100;
+    setupAudioContext();
+// Khai báo các biến DOM mới
+const contactToggleBtn = document.getElementById("contactToggleBtn");
+const contactModal = document.getElementById("contactModal");
+const closeContactBtn = document.getElementById("closeContactBtn");
+
+// Sự kiện mở/đóng form liên hệ
+contactToggleBtn.addEventListener("click", () => {
+    contactModal.classList.toggle("open");
+});
+
+closeContactBtn.addEventListener("click", () => {
+    contactModal.classList.remove("open");
+});
+
+// Tùy chọn: Đóng form khi click ra ngoài
+document.addEventListener('click', (event) => {
+    // Kiểm tra nếu click không phải nút mở và không nằm trong modal, và modal đang mở
+    if (!contactToggleBtn.contains(event.target) && 
+        !contactModal.contains(event.target) && 
+        contactModal.classList.contains('open')) {
+        
+        contactModal.classList.remove('open');
+    }
+});
+</script>
+
+</body>
+</html>

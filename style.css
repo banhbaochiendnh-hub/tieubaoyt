@@ -1,0 +1,678 @@
+:root {
+  --bg: #0f1724;
+  --muted: #9aa4b2;
+  --accent: #7c5cff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, sans-serif;
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #e6eef6;
+  padding: 16px;
+}
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Video lấp đầy màn hình */
+  z-index: -1;         /* Đẩy xuống dưới cùng */
+  filter: brightness(0.5); /* Làm tối nhẹ để chữ rõ hơn */
+}
+
+
+.card {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  transition: transform 0.3s ease;
+  margin: -200px auto 0;  /* Kéo card lên 40px */
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.top-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 1000px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 0px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+/* Hiệu ứng gradient chạy khi hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, #ffffff, #ffa8e6, #ffffff);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn:hover {
+  color: #ff0582;
+  box-shadow: 0 0 15px rgba(124,92,255,0.6);
+  transform: translateY(-3px) scale(1.05);
+}
+
+
+.avatar-wrap { margin: 12px 0; }
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.subtitle { font-size: 20px; color: white; margin: 6px 0 12px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+.meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.status.online { color: #48ff00; }
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.socials a {
+  font-size: 50px;
+  color: #e6eef6;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 0%;
+  border: 0px solid rgba(255,255,255,0.06);
+  transition: all 0.3s ease;
+}
+.socials a:hover {
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: scale(1.1);
+}
+
+.small { font-size: 12px; color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card { padding: 18px; }
+  .avatar { width: 88px; height: 88px; }
+  .name { font-size: 20px; }
+}
+/* Hiệu ứng xuất hiện khi load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Particles ánh sáng rơi */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* để click không bị ảnh hưởng */
+  overflow: hidden;
+  z-index: 0; /* ở sau card */
+}
+
+.particles span {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff;
+  animation: fall linear infinite;
+}
+
+/* Nhiều hạt với delay & vị trí ngẫu nhiên */
+.particles span:nth-child(1) { left: 10%; animation-duration: 6s; animation-delay: 0s; }
+.particles span:nth-child(2) { left: 25%; animation-duration: 8s; animation-delay: 2s; }
+.particles span:nth-child(3) { left: 40%; animation-duration: 5s; animation-delay: 1s; }
+.particles span:nth-child(4) { left: 55%; animation-duration: 7s; animation-delay: 3s; }
+.particles span:nth-child(5) { left: 70%; animation-duration: 6s; animation-delay: 2s; }
+.particles span:nth-child(6) { left: 85%; animation-duration: 9s; animation-delay: 4s; }
+.particles span:nth-child(7) { left: 50%; animation-duration: 10s; animation-delay: 6s; }
+.particles span:nth-child(8) { left: 90%; animation-duration: 7s; animation-delay: 1s; }
+
+/* Hiệu ứng rơi */
+@keyframes fall {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(0px);
+  border-radius: 20px;
+  padding: 50px;
+  width: 100%;
+  max-width: 960px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  animation: fadeInUp 0.8s ease forwards;
+  cursor: pointer; /* con trỏ tay khi hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/*.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(124,92,255,0.4); */
+
+.shop-link {
+  margin-top: 16px;
+}
+
+.shop-link a {
+  display: inline-block;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #ff4ecd, #7c5cff, #00c9ff);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(124,92,255,0.6);
+  transition: all 0.3s ease;
+}
+
+.shop-link a:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 0 20px rgba(255,78,205,0.8);
+}
+.name {
+  font-size: 28px;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Vệt sáng */
+.name::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shine 3s infinite;
+}
+
+/* Keyframes chạy ngang */
+@keyframes shine {
+  0% { left: -50%; }
+  50% { left: 110%; }
+  100% { left: 110%; }
+}
+
+/* Cập nhật Music Player */
+.music-player {
+  position: fixed;   /* Định vị cố định */
+  bottom: 20px;      /* Đặt nó ở vị trí CÁCH ĐÁY 20px */
+  left: 20px;
+  right: 20px;
+  max-width: 380px;
+  margin: auto;      /* Tự động căn giữa theo chiều ngang */
+  
+  /* Các thuộc tính khác giữ nguyên */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-cover {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.track-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.track-artist {
+  font-size: 12px;
+  color: #bbb;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.controls button {
+  background: #1db954;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+}
+
+#volumeControl {
+  width: 80px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* volume style */
+#volumeControl::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, #1db954, #1ed760);
+  border-radius: 5px;
+}
+#volumeControl::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  margin-top: -4px;
+  cursor: pointer;
+}
+#volumeControl::-moz-range-track {
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+}
+#volumeControl::-moz-range-progress {
+  background: linear-gradient(to right, #1db954, #1ed760);
+  height: 6px;
+  border-radius: 5px;
+}
+#volumeControl::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  cursor: pointer;
+}
+
+/* progress bar */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+#progressBar {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+#progressBar::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, #1db954, #1ed760);
+  border-radius: 5px;
+}
+#progressBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  margin-top: -4px;
+  cursor: pointer;
+}
+#progressBar::-moz-range-track {
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+}
+#progressBar::-moz-range-progress {
+  background: linear-gradient(to right, #1db954, #1ed760);
+  height: 6px;
+  border-radius: 5px;
+}
+#progressBar::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  cursor: pointer;
+}
+
+#currentTime, #duration {
+  font-size: 12px;
+  color: #bbb;
+  min-width: 36px;
+  text-align: center;
+}
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+#progressBar {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Thanh progress đã chạy */
+#progressBar::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, #1db954, #1ed760);
+  border-radius: 5px;
+}
+#progressBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  margin-top: -4px;
+  cursor: pointer;
+}
+
+/* Firefox */
+#progressBar::-moz-range-track {
+  height: 6px;
+  background: #333;
+  border-radius: 5px;
+}
+#progressBar::-moz-range-progress {
+  background: linear-gradient(to right, #1db954, #1ed760);
+  height: 6px;
+  border-radius: 5px;
+}
+#progressBar::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1db954;
+  cursor: pointer;
+}
+
+#currentTime, #duration {
+  font-size: 12px;
+  color: #bbb;
+  min-width: 36px;
+  text-align: center;
+}
+/* Cập nhật Visualizer */
+#visualizer {
+  position: fixed; /* Định vị cố định */
+  bottom: 160px;   /* Đặt nó ở vị trí CÁCH ĐÁY 140px */
+  left: 0;
+  right: 0;
+  margin: 0 auto;  /* Thủ thuật để căn giữa theo chiều ngang */
+  width: 300px;
+  height: 80px;
+  z-index: 998;
+}
+/* Thêm CSS cho lớp phủ hiệu ứng bass */
+.bass-flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.5); /* Màu trắng chớp sáng */
+    opacity: 0; /* Mặc định trong suốt */
+    z-index: -1; /* Đặt dưới tất cả các nội dung khác */
+    transition: opacity 0.1s ease; /* Hiệu ứng mờ dần mượt mà */
+}
+
+/* Hiệu ứng chớp sáng */
+@keyframes flash {
+    0% { opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0; }
+}
+
+.bass-flash-overlay.active {
+    animation: flash 0.3s ease-out; /* Tên hiệu ứng và thời gian chạy */
+}
+/* === GIAO DIỆN LIÊN HỆ (CONTACT SECTION) === */
+/* ======================================================= */
+/* === TÍNH NĂNG: ICON LIÊN HỆ CỐ ĐỊNH VÀ MODAL FORM === */
+/* ======================================================= */
+
+/* === 1. NÚT ICON MỞ FORM CỐ ĐỊNH (CONTACT TOGGLE BUTTON) === */
+.contact-toggle-btn {
+    position: fixed;
+    bottom: 240px; /* Đặt cao hơn Music Player */
+    right: 30px;
+    
+    /* Thiết kế */
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ff4ecd); /* Gradient theo theme */
+    color: white;
+    font-size: 1.3rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    z-index: 1000; /* Đảm bảo nó nằm trên tất cả các lớp khác */
+    transition: transform 0.3s ease;
+}
+
+.contact-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* === 2. BẢNG LIÊN HỆ (MODAL CONTAINER) VÀ HIỆU ỨNG ẨN/HIỆN === */
+.contact-modal {
+    position: fixed;
+    bottom: 240px; 
+    right: 30px;
+    z-index: 999;
+    
+    /* Mặc định ẩn form đi */
+    opacity: 0;
+    pointer-events: none; 
+    /* Hiệu ứng phóng to/thu nhỏ từ góc dưới phải */
+    transform: scale(0.1) translate(20px, 20px); 
+    transform-origin: bottom right; 
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Kích hoạt khi có class 'open' */
+.contact-modal.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1) translate(0, 0); 
+}
+
+/* === 3. THIẾT KẾ BOX CHỨA FORM (GLASSMORHISM) === */
+.contact-box {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.08); 
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+    /* Dịch chuyển box lên trên nút icon */
+    transform: translateY(-65px); 
+}
+
+/* Nút đóng form (dấu X) */
+.contact-box .close-btn {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #e6eef6;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.contact-box .close-btn:hover {
+    opacity: 1;
+}
+
+/* === 4. STYLE NỘI DUNG FORM BÊN TRONG BOX === */
+
+.contact-section-content h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e6eef6;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.3);
+}
+
+.contact-form textarea {
+    min-height: 80px;
+}
+
+.send-btn {
+    background: linear-gradient(135deg, var(--accent), #ff4ecd);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.send-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(124, 92, 255, 0.4);
+}
